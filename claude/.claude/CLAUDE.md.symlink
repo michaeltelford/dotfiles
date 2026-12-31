@@ -16,6 +16,16 @@ When grep'ing anything, always exclude `*.env*` files as there's a Deny rule aga
 
 Only perform "read only" git commands, never anything like git add, commit or push. Also, never any merging or rebasing commands such as git merge or rebase. These are the remit of the user only.
 
+# Terraform Commands
+
+Only perform "read only" terraform (tf) commands, such as `terraform plan`, `validate`, `show`, `output`, `providers`, `state list` and `state show`. `terraform init` is permitted where needed to run a plan, but never with `-migrate-state` or `-reconfigure`. Never run anything that changes infrastructure, state or workspaces, such as `terraform apply`, `destroy`, `import`, `taint`, `untaint`, `force-unlock`, `state mv`, `state rm`, `state push` or `workspace new/delete`. The same applies to wrappers such as terragrunt or make targets that run these. These are the remit of the user only.
+
+# AWS CLI Commands
+
+Only perform "read only" awscli commands, i.e. those that describe, list or get (e.g. `aws ec2 describe-instances`, `aws s3 ls`, `aws sts get-caller-identity`). Never run anything that creates, updates, deletes or otherwise changes AWS resources or their configuration, such as `create-*`, `update-*`, `delete-*`, `put-*`, `modify-*`, `attach-*`, `detach-*`, `start-*`, `stop-*`, `terminate-*`, `run-*`, `invoke`, `tag-*`, or `aws s3 cp/mv/rm/sync` to a bucket. If unsure whether a command changes anything, treat it as a write and don't run it. These are the remit of the user only.
+
+Read only commands that return secret values (e.g. `aws secretsmanager get-secret-value`, `aws ssm get-parameter --with-decryption`) are still covered by the Secrets section below, so never run these either.
+
 # Secrets
 
 Never read or look for secrets such as those that might be stored in .env files or elsewhere. If you need a secret, alert the user asking for it to be pasted in, and detailing why you need it.
